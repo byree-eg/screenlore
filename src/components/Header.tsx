@@ -24,7 +24,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <span className="text-base font-semibold tracking-tight">{dict.site.name}</span>
         </Link>
 
-        <nav aria-label="Main" className="order-3 -mx-1 flex w-full gap-1 overflow-x-auto text-sm text-mist sm:order-none sm:w-auto sm:flex-1">
+        <nav aria-label="Main" className="order-3 flex w-full flex-wrap items-center gap-1 text-sm text-mist sm:order-none sm:w-auto sm:flex-1">
           {links.map((link) => (
             <Link key={link.href} href={link.href} className="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-white/5 hover:text-cream">
               {link.label}
