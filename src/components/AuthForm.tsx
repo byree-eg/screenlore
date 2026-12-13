@@ -70,7 +70,7 @@ export function AuthForm({ mode, locale }: { mode: Mode; locale: Locale }) {
         return;
       }
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/auth/callback?next=/${locale}/account`,
+        redirectTo: `${window.location.origin}/auth/callback?next=/${locale}/reset-password`,
       });
       if (error) throw error;
       setMessage(t.resetSent);
