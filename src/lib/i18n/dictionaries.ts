@@ -2,10 +2,10 @@ import type { Locale } from "@/lib/i18n/config";
 
 const en = {
   site: {
-    name: "Screenlore",
+    name: "Ririi Movies",
     tagline: "Find the story that fits your mood tonight.",
     description:
-      "Screenlore is a movie and TV discovery engine. Answer a short taste interview and get explained picks built from live catalogue data, not guesses.",
+      "Ririi Movies is a movie and TV discovery engine. Answer a short taste interview and get explained picks built from live catalogue data, not guesses.",
   },
   nav: {
     home: "Home",
@@ -207,7 +207,7 @@ const en = {
     notFoundBody: "The identifier may be wrong, or the data source did not return it.",
     providerTitle: "Live data source is not connected",
     providerBody:
-      "Screenlore reads its catalogue from TMDB. Add a free TMDB API key to the environment (TMDB_API_KEY) and the whole catalogue, search and recommendations turn on. Nothing on this page is simulated: without the key there is simply no data to show.",
+      "Ririi Movies reads its catalogue from TMDB. Add a free TMDB API key to the environment (TMDB_API_KEY) and the whole catalogue, search and recommendations turn on. Nothing on this page is simulated: without the key there is simply no data to show.",
     providerHint: "Where to get the key: themoviedb.org, account settings, API section. It is free for non-commercial use.",
     generic: "Something went wrong while loading this page.",
     backHome: "Back to home",
@@ -215,7 +215,7 @@ const en = {
   footer: {
     attribution: "This product uses the TMDB API but is not endorsed or certified by TMDB.",
     tvmaze: "TV data from TVmaze, licensed CC BY-SA.",
-    disclaimer: "Screenlore does not host or stream video. Availability links point to licensed services.",
+    disclaimer: "Ririi Movies does not host or stream video. Availability links point to licensed services.",
     madeFor: "Built for people who spend longer choosing than watching.",
     legal: "Privacy",
     about: "About",
@@ -231,10 +231,10 @@ type DictShape = typeof en;
 
 const ar: DictShape = {
   site: {
-    name: "سكرينلور",
+    name: "ريري موفيز",
     tagline: "اعرف حكايتك اللي هتتفرج عليها النهاردة.",
     description:
-      "سكرينلور محرك لاكتشاف الأفلام والمسلسلات. تجاوب على مقابلة قصيرة عن ذوقك، وتاخد ترشيحات مشروحة ومبنية على بيانات حقيقية من الكتالوج، مش تخمين.",
+      "ريري موفيز محرك لاكتشاف الأفلام والمسلسلات. تجاوب على مقابلة قصيرة عن ذوقك، وتاخد ترشيحات مشروحة ومبنية على بيانات حقيقية من الكتالوج، مش تخمين.",
   },
   nav: {
     home: "الرئيسية",
@@ -436,7 +436,7 @@ const ar: DictShape = {
     notFoundBody: "يمكن المعرّف غلط، أو المصدر مرجّعوش.",
     providerTitle: "مصدر البيانات المباشر مش متوصل",
     providerBody:
-      "سكرينلور بيقرأ الكتالوج من TMDB. ضيف مفتاح TMDB المجاني في متغيرات البيئة (TMDB_API_KEY) والكتالوج والبحث والترشيحات كلها تشتغل. مفيش حاجة على الصفحة دي وهمية: من غير المفتاح مفيش بيانات تتعرض.",
+      "ريري موفيز بيقرأ الكتالوج من TMDB. ضيف مفتاح TMDB المجاني في متغيرات البيئة (TMDB_API_KEY) والكتالوج والبحث والترشيحات كلها تشتغل. مفيش حاجة على الصفحة دي وهمية: من غير المفتاح مفيش بيانات تتعرض.",
     providerHint: "المفتاح بيتاخد من themoviedb.org، من إعدادات الحساب، قسم API. مجاني للاستخدام غير التجاري.",
     generic: "حصلت مشكلة أثناء تحميل الصفحة.",
     backHome: "رجوع للرئيسية",
@@ -444,7 +444,7 @@ const ar: DictShape = {
   footer: {
     attribution: "هذا المنتج يستخدم TMDB API، وهو غير معتمد أو مصدّق من TMDB.",
     tvmaze: "بيانات المسلسلات من TVmaze بترخيص CC BY-SA.",
-    disclaimer: "سكرينلور مش بيستضيف أو بيبث فيديو. روابط المشاهدة بتوجّه لخدمات مرخّصة.",
+    disclaimer: "ريري موفيز مش بيستضيف أو بيبث فيديو. روابط المشاهدة بتوجّه لخدمات مرخّصة.",
     madeFor: "اتعمل لناس بتقعد تختار أطول من ما بتتفرج.",
     legal: "الخصوصية",
     about: "عن الموقع",

@@ -1,6 +1,6 @@
-# Screenlore
+# Ririi Movies
 
-**Find the story that fits your mood tonight.** Screenlore is a movie and TV discovery site: a two-minute taste interview builds a preference profile, a deterministic engine ranks the live catalogue against it, and every pick explains the real reasons it scored.
+**Find the story that fits your mood tonight.** Ririi Movies is a movie and TV discovery site: a two-minute taste interview builds a preference profile, a deterministic engine ranks the live catalogue against it, and every pick explains the real reasons it scored.
 
 - Live catalogue data, no invented titles. TMDB is the primary source; TVmaze keeps TV browsing and search working with no key at all.
 - Bilingual from the ground up: English and Arabic with full RTL.
@@ -79,7 +79,7 @@ npm run test       # vitest unit tests for the recommendation engine
 
 - This product uses the TMDB API but is not endorsed or certified by TMDB. TMDB data is free for non-commercial use with attribution; commercial use requires a licence from TMDB.
 - TV data from TVmaze, licensed CC BY-SA.
-- Screenlore does not host or stream video; availability points to licensed services.
+- Ririi Movies does not host or stream video; availability points to licensed services.
 
 ## Deployment
 

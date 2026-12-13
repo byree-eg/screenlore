@@ -20,7 +20,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
         <div className="flex items-center gap-3">
           <Link href={`/${locale}`} className="flex shrink-0 items-center gap-2">
             <span className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-gold to-ember text-sm font-black text-ink">
-              S
+              R
             </span>
             <span className="text-base font-semibold tracking-tight">{dict.site.name}</span>
           </Link>

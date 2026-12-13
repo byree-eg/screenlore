@@ -2,7 +2,7 @@ import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 
 export const SITE = {
-  name: "Screenlore",
+  name: "Ririi Movies",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   region: process.env.TMDB_REGION || "EG",
   twitter: "",

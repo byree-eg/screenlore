@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Screenlore",
-    short_name: "Screenlore",
+    name: "Ririi Movies",
+    short_name: "Ririi Movies",
     description: "Find the story that fits your mood tonight.",
     start_url: "/en",
     display: "standalone",
