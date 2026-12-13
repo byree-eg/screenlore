@@ -1,3 +1,4 @@
+import { AuthSync } from "@/components/AuthSync";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import "@/app/globals.css";
@@ -76,7 +77,8 @@ export default async function LocaleLayout({
           Skip to content
         </a>
         <Header locale={raw} dict={dict} />
-        <main id="main">{children}</main>
+        <main id="main"><AuthSync />
+        {children}</main>
         <Footer locale={raw} dict={dict} />
       </body>
     </html>

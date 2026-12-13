@@ -7,6 +7,10 @@
   # No secrets here: secrets live in the Netlify UI (TMDB_API_KEY, ADMIN_PASSWORD, CRON_SECRET).
   NEXT_PUBLIC_SITE_URL = "https://ririimovies.netlify.app"
   DATA_PROVIDER = "tmdb"
+  # Supabase project for accounts. Both values are public by design (they ship
+  # to the browser); the database password lives in the vault, never here.
+  NEXT_PUBLIC_SUPABASE_URL = "https://tffilxfofkpotcmdmaxc.supabase.co"
+  NEXT_PUBLIC_SUPABASE_ANON_KEY = "sb_publishable_D32tIt2kYyuc2MAHvJbD9Q_vTPWNPTu"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"

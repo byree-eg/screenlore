@@ -16,6 +16,7 @@ const en = {
     collections: "Collections",
     compare: "Compare",
     admin: "Admin",
+    account: "Account",
   },
   actions: {
     discoverMore: "Discover more",
@@ -245,6 +246,7 @@ const ar: DictShape = {
     collections: "مجموعات",
     compare: "قارن",
     admin: "الإدارة",
+    account: "حسابي",
   },
   actions: {
     discoverMore: "اعرف أكتر",

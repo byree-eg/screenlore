@@ -12,6 +12,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     { href: `/${locale}/collections`, label: dict.nav.collections },
     { href: `/${locale}/compare`, label: dict.nav.compare },
     { href: `/${locale}/watchlist`, label: dict.nav.watchlist },
+    { href: `/${locale}/account`, label: dict.nav.account },
   ];
 
   return (
