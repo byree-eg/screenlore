@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { COLLECTIONS } from "@/lib/collections";
 import { MOODS } from "@/lib/moods";
+import { SEO_PAGES } from "@/lib/seo-pages";
 import { LOCALES } from "@/lib/i18n/config";
 import { SITE } from "@/lib/site";
 
@@ -25,6 +26,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: now,
         changeFrequency: "daily",
         priority: 0.8,
+      });
+    }
+    for (const page of SEO_PAGES) {
+      entries.push({
+        url: `${SITE.url}/${locale}/${page.kind}/${page.slug}`,
+        lastModified: now,
+        changeFrequency: "daily",
+        priority: 0.75,
+        alternates: { languages: { en: `${SITE.url}/en/${page.kind}/${page.slug}`, ar: `${SITE.url}/ar/${page.kind}/${page.slug}` } },
       });
     }
     for (const mood of MOODS) {
