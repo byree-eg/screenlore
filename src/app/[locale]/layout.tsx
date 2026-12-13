@@ -34,8 +34,23 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       title: meta.title.default,
       description: meta.description,
       locale: locale === "ar" ? "ar_EG" : "en_US",
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: SITE.name }],
     },
-    twitter: { card: "summary_large_image", title: meta.title.default, description: meta.description },
+    twitter: {
+      card: "summary_large_image",
+      title: meta.title.default,
+      description: meta.description,
+      images: ["/og.png"],
+    },
+    icons: {
+      icon: [
+        { url: "/icon.svg", type: "image/svg+xml" },
+        { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+        { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      ],
+      apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+      shortcut: ["/favicon-32.png"],
+    },
     robots: { index: true, follow: true },
   };
 }

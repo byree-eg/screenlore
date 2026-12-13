@@ -19,9 +19,8 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       <div className="mx-auto max-w-7xl px-4 py-2.5 sm:px-6">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <Link href={`/${locale}`} className="flex shrink-0 items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-gold to-ember text-sm font-black text-ink">
-              R
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.svg" alt="" width={32} height={32} className="h-8 w-8 rounded-xl" />
             <span className="text-base font-semibold tracking-tight">{dict.site.name}</span>
           </Link>
 

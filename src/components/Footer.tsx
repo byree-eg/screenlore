@@ -7,7 +7,11 @@ export function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
     <footer className="mt-20 border-t border-line/70 bg-ink-soft/60">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 text-sm text-mist sm:grid-cols-3 sm:px-6">
         <div>
-          <p className="text-base font-semibold text-cream">{dict.site.name}</p>
+          <div className="flex items-center gap-2">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.svg" alt="" width={28} height={28} className="h-7 w-7 rounded-lg" />
+            <p className="text-base font-semibold text-cream">{dict.site.name}</p>
+          </div>
           <p className="mt-2 max-w-xs leading-relaxed">{dict.footer.madeFor}</p>
         </div>
         <div className="space-y-2">

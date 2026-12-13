@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Ririi Movies">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7C45A"/>
+      <stop offset="1" stop-color="#E9A227"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(256 256) scale(0.76) translate(-256 -256)">
+    
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7C45A"/>
+      <stop offset="1" stop-color="#E9A227"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#3A2620"/>
+      <stop offset="1" stop-color="#1E1310"/>
+    </linearGradient>
+  </defs>
+
+  
+
+  <!-- shoulders / jacket -->
+  <path d="M96 512c6-64 58-108 160-108s154 44 160 108z" fill="#6B4A3A"/>
+  <path d="M196 404c18 16 40 24 60 24s42-8 60-24l-18-14c-14 12-28 18-42 18s-28-6-42-18z" fill="#8A6A56"/>
+
+  <!-- hair back mass -->
+  <ellipse cx="256" cy="246" rx="162" ry="182" fill="url(#hair)"/>
+  <!-- curls -->
+  <g fill="url(#hair)">
+    <circle cx="104" cy="196" r="46"/><circle cx="92" cy="268" r="42"/><circle cx="104" cy="340" r="38"/>
+    <circle cx="408" cy="196" r="46"/><circle cx="420" cy="268" r="42"/><circle cx="408" cy="340" r="38"/>
+    <circle cx="140" cy="392" r="34"/><circle cx="372" cy="392" r="34"/>
+  </g>
+
+  <!-- face -->
+  <ellipse cx="256" cy="256" rx="114" ry="126" fill="#F4D6BC"/>
+
+  <!-- fringe -->
+  <path d="M150 232c-6-74 40-118 106-118s112 44 106 118c-14-34-34-52-58-58-16 22-52 34-92 30-28-3-48-16-62-34z" fill="url(#hair)"/>
+
+  <!-- eyebrows -->
+  <path d="M196 236c10-10 26-11 38-4" stroke="#2A1A14" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <path d="M278 232c12-7 28-6 38 4" stroke="#2A1A14" stroke-width="9" stroke-linecap="round" fill="none"/>
+
+  <!-- eyes -->
+  <ellipse cx="210" cy="266" rx="20" ry="23" fill="#2B1B16"/>
+  <ellipse cx="302" cy="266" rx="20" ry="23" fill="#2B1B16"/>
+  <circle cx="217" cy="258" r="7" fill="#FFFFFF"/>
+  <circle cx="309" cy="258" r="7" fill="#FFFFFF"/>
+
+  <!-- nose -->
+  <path d="M252 284c0 8 4 12 10 12" stroke="#D9A98C" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+  <!-- smile -->
+  <path d="M214 310c12 22 30 32 42 32s30-10 42-32c-28 10-56 10-84 0z" fill="#8C3A34"/>
+  <path d="M222 312c22 6 46 6 68 0-8 10-20 16-34 16s-26-6-34-16z" fill="#FFFFFF"/>
+
+  <!-- blush -->
+  <ellipse cx="182" cy="300" rx="16" ry="10" fill="#E8A489" opacity="0.55"/>
+  <ellipse cx="330" cy="300" rx="16" ry="10" fill="#E8A489" opacity="0.55"/>
+
+  </g>
+</svg>
