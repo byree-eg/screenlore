@@ -1,0 +1,14 @@
+import type { MetadataRoute } from "next";
+
+export default function manifest(): MetadataRoute.Manifest {
+  return {
+    name: "Screenlore",
+    short_name: "Screenlore",
+    description: "Find the story that fits your mood tonight.",
+    start_url: "/en",
+    display: "standalone",
+    background_color: "#06060b",
+    theme_color: "#06060b",
+    icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
+  };
+}
