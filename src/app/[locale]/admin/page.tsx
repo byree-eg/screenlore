@@ -5,6 +5,7 @@ import { isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { ADMIN_COOKIE, adminEnabled, isValidToken } from "@/lib/admin";
 import { catalogStatus } from "@/lib/catalog";
+import { accountStats, catalogStats } from "@/lib/admin-stats";
 import { recentLogs } from "@/lib/log";
 import { AdminLogin } from "@/components/AdminLogin";
 
@@ -53,14 +54,51 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
     { name: "GROQ_API_KEY", set: Boolean(process.env.GROQ_API_KEY) },
     { name: "GEMINI_API_KEY", set: Boolean(process.env.GEMINI_API_KEY) },
     { name: "NEXT_PUBLIC_SUPABASE_URL", set: Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL) },
+    { name: "SUPABASE_SERVICE_ROLE_KEY", set: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY) },
   ];
 
   const logs = recentLogs(25);
+  const [accounts, catalog] = await Promise.all([accountStats(), catalogStats()]);
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-12 sm:px-6">
       <h1 className="text-2xl font-semibold">{dict.admin.title}</h1>
       <p className="text-xs text-mist">{dict.admin.note}</p>
+
+      <section className="panel p-5">
+        <h2 className="text-sm font-semibold">Real numbers (live)</h2>
+        <p className="mt-1 text-xs text-mist">Read from the sources just now. Anything that could not be read says so instead of showing a zero.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border border-line p-4">
+            <p className="text-xs uppercase tracking-widest text-mist">Accounts</p>
+            {accounts.source === "supabase" ? (
+              <ul className="mt-2 space-y-1 text-sm">
+                <li className="flex justify-between"><span>Users</span><span className="text-cream">{accounts.usersTotal}</span></li>
+                <li className="flex justify-between"><span>Email confirmed</span><span className="text-cream">{accounts.usersConfirmed}</span></li>
+                <li className="flex justify-between"><span>New in 7 days</span><span className="text-cream">{accounts.usersNew7d}</span></li>
+                <li className="flex justify-between"><span>Signed in (7 days)</span><span className="text-cream">{accounts.signins7d}</span></li>
+              </ul>
+            ) : (
+              <p className="mt-2 text-sm text-ember">unavailable: {accounts.error}</p>
+            )}
+            <p className="mt-3 text-[11px] text-mist">checked {accounts.checkedAt}</p>
+          </div>
+          <div className="rounded-xl border border-line p-4">
+            <p className="text-xs uppercase tracking-widest text-mist">Catalogue</p>
+            {catalog.error ? (
+              <p className="mt-2 text-sm text-ember">unavailable: {catalog.error}</p>
+            ) : (
+              <ul className="mt-2 space-y-1 text-sm">
+                <li className="flex justify-between"><span>Provider</span><span className="text-cream">{catalog.provider}</span></li>
+                <li className="flex justify-between"><span>Trending movies</span><span className="text-cream">{catalog.trendingMovies}</span></li>
+                <li className="flex justify-between"><span>Trending series</span><span className="text-cream">{catalog.popularTv}</span></li>
+                <li className="flex justify-between"><span>Response time</span><span className="text-cream">{catalog.latencyMs} ms</span></li>
+              </ul>
+            )}
+            <p className="mt-3 text-[11px] text-mist">checked {catalog.checkedAt}</p>
+          </div>
+        </div>
+      </section>
 
       <section className="panel p-5">
         <h2 className="text-sm font-semibold">{dict.admin.providerHealth}</h2>
