@@ -1,5 +1,7 @@
 # Ririi Movies
 
+[![CI](https://github.com/byree-eg/screenlore/actions/workflows/ci.yml/badge.svg)](https://github.com/byree-eg/screenlore/actions/workflows/ci.yml)
+
 **Find the story that fits your mood tonight.** Ririi Movies is a movie and TV discovery site: a two-minute taste interview builds a preference profile, a deterministic engine ranks the live catalogue against it, and every pick explains the real reasons it scored.
 
 - Live catalogue data, no invented titles. TMDB is the primary source; TVmaze keeps TV browsing and search working with no key at all.
@@ -93,3 +95,13 @@ npm run test       # vitest unit tests for the recommendation engine
 
 - `docs/RESEARCH-ar.md` — competitor and market research (Arabic)
 - `docs/ARCHITECTURE-ar.md` — architecture, scoring weights, database schema, phase status (Arabic)
+
+## Accounts, admin and scheduled work
+
+- **Accounts** run on Supabase Auth: sign up, sign in, password reset, and the taste profile plus watchlist saved on the user so a second device picks them up. Pages: `/[locale]/signup`, `/login`, `/forgot-password`, `/reset-password`, `/account`.
+- **Admin** at `/[locale]/admin`, protected by `ADMIN_PASSWORD`. It shows live numbers only: account counts from a `admin_stats()` SQL function, catalogue counts and response time from the active provider, and the last sync runs. Anything unreadable says `unavailable` with the reason instead of showing a zero.
+- **Sync** at `/api/cron/sync`, guarded by `CRON_SECRET` (or the server-side service key). Each pass records a row in `public.sync_runs`. `netlify/functions/sync-schedule.ts` runs it every six hours.
+
+## CI/CD
+
+`.github/workflows/ci.yml` runs lint, type check, unit tests and a production build on every push and pull request. On `main` it then waits for the Netlify deploy and smoke-tests the live site (`/en`, `/ar`, `/api/health`, `/en/find`, `/en/signup`, `/en/login`, and the brand string on the home page). Netlify deploys `main` automatically once the push lands.

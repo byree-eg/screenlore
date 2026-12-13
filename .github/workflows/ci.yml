@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -12,6 +13,7 @@ concurrency:
 
 jobs:
   verify:
+    name: Lint, type check, tests, build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -36,7 +38,36 @@ jobs:
       - name: Production build
         run: npm run build
         env:
-          NEXT_PUBLIC_SITE_URL: https://example.com
+          NEXT_PUBLIC_SITE_URL: https://ririimovies.netlify.app
+          DATA_PROVIDER: tmdb
+          NEXT_PUBLIC_SUPABASE_URL: https://tffilxfofkpotcmdmaxc.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_D32tIt2kYyuc2MAHvJbD9Q_vTPWNPTu
 
-  # Deployment runs on Vercel's Git integration: connecting the repository in
-  # the Vercel dashboard builds every push to main once this job is green.
+  smoke:
+    name: Live smoke test after the Netlify deploy
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Wait for the deploy, then check the live pages
+        run: |
+          set -euo pipefail
+          base="https://ririimovies.netlify.app"
+          for attempt in $(seq 1 40); do
+            if curl -fsS "$base/api/health" -o /tmp/health.json 2>/dev/null; then
+              echo "health ok: $(cat /tmp/health.json)"
+              break
+            fi
+            sleep 15
+            if [ "$attempt" = "40" ]; then echo "deploy did not answer in 10 minutes"; exit 1; fi
+          done
+          for path in /en /ar /api/health /en/find /en/signup /en/login; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' "$base$path")"
+            echo "$path -> $code"
+            [ "$code" = "200" ] || { echo "expected 200 for $path"; exit 1; }
+          done
+          body="$(curl -fsS "$base/en")"
+          echo "$body" | grep -q "Ririi Movies" || { echo "brand missing from the home page"; exit 1; }
+          echo "smoke test passed"
