@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { supabaseBrowser, supabaseConfigured } from "@/lib/supabase";
 
 const COPY = {
@@ -29,7 +29,8 @@ export default function ResetPasswordPage() {
   const params = useParams<{ locale: "en" | "ar" }>();
   const locale = params?.locale === "ar" ? "ar" : "en";
   const t = COPY[locale];
-  const [ready, setReady] = useState(false);
+  const router = useRouter();
+  const [ready, setReady] = useState(() => !supabaseConfigured());
   const [signedIn, setSignedIn] = useState(false);
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState<string | null>(null);
@@ -37,15 +38,17 @@ export default function ResetPasswordPage() {
 
   useEffect(() => {
     const supabase = supabaseBrowser();
-    if (!supabase) {
-      setReady(true);
-      return;
-    }
+    if (!supabase) return;
+    let cancelled = false;
     // supabase-js reads the recovery token from the URL fragment on first use.
-    supabase.auth.getUser().then((result: { data: { user: unknown } }) => {
+    void supabase.auth.getUser().then((result: { data: { user: unknown } }) => {
+      if (cancelled) return;
       setSignedIn(Boolean(result.data.user));
       setReady(true);
     });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   async function submit(event: React.FormEvent) {
@@ -63,9 +66,8 @@ export default function ResetPasswordPage() {
       return;
     }
     setMessage(t.done);
-    setTimeout(() => {
-      window.location.href = `/${locale}/account`;
-    }, 1200);
+    router.push(`/${locale}/account`);
+    router.refresh();
   }
 
   return (

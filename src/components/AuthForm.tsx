@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { supabaseBrowser, supabaseConfigured } from "@/lib/supabase";
 import type { Locale } from "@/lib/i18n/config";
 
@@ -34,6 +35,7 @@ const COPY = {
 
 export function AuthForm({ mode, locale }: { mode: Mode; locale: Locale }) {
   const t = COPY[locale];
+  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -56,7 +58,8 @@ export function AuthForm({ mode, locale }: { mode: Mode; locale: Locale }) {
       if (mode === "login") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        window.location.href = `/${locale}/account`;
+        router.push(`/${locale}/account`);
+        router.refresh();
         return;
       }
       if (mode === "signup") {
