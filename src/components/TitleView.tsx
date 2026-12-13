@@ -1,3 +1,4 @@
+import { IconStar } from "@/components/icons";
 import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n/config";
@@ -70,7 +71,7 @@ export function TitleView({
                 {item.year ? <span className="chip">{item.year}</span> : null}
                 {typeof item.rating === "number" && item.rating > 0 ? (
                   <span className="chip">
-                    ★ {item.rating.toFixed(1)}
+                    <IconStar /> {item.rating.toFixed(1)}
                     {item.ratingCount ? ` · ${item.ratingCount.toLocaleString()} ${dict.labels.votes}` : ""}
                   </span>
                 ) : null}

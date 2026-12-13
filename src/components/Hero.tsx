@@ -1,3 +1,4 @@
+import { IconStar } from "@/components/icons";
 import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n/config";
@@ -21,7 +22,7 @@ export function Hero({ item, locale, dict }: { item: MediaItem; locale: Locale; 
         <h1 className="mt-3 max-w-2xl text-3xl font-semibold leading-tight sm:text-5xl">{item.title}</h1>
         <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-mist">
           {item.year ? <span className="chip">{item.year}</span> : null}
-          {typeof item.rating === "number" && item.rating > 0 ? <span className="chip">★ {item.rating.toFixed(1)}</span> : null}
+          {typeof item.rating === "number" && item.rating > 0 ? <span className="chip inline-flex items-center gap-1"><IconStar /> {item.rating.toFixed(1)}</span> : null}
           {item.type === "tv" ? <span className="chip">TV</span> : null}
           {item.genres.slice(0, 3).map((genre) => (
             <span key={genre} className="chip">

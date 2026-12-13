@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { writeState } from "@/lib/client/storage";
-import { GENRE_EMOJI, GENRE_KEYS } from "@/lib/genres";
+import { GENRE_KEYS } from "@/lib/genres";
+import { GenreIcon, MoodIcon } from "@/components/icons";
 import { genreLabel, type Dictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/config";
 import { MOODS } from "@/lib/moods";
@@ -126,7 +127,7 @@ export function QuizWizard({ locale, dict }: { locale: Locale; dict: Dictionary 
                     className={`chip !px-3 !py-2 ${genres.includes(genre) ? "!border-gold !text-cream" : ""}`}
                     aria-pressed={genres.includes(genre)}
                   >
-                    <span aria-hidden>{GENRE_EMOJI[genre] ?? "•"}</span>
+                    <GenreIcon genre={genre} className="h-3.5 w-3.5 shrink-0 opacity-80" />
                     {genreLabel(locale, genre)}
                   </button>
                 ))}
@@ -202,7 +203,7 @@ export function QuizWizard({ locale, dict }: { locale: Locale; dict: Dictionary 
                 value={twist === null ? "" : twist ? "yes" : "no"}
                 onChange={(value) => setTwist(value === "yes")}
                 options={[
-                  { value: "yes", label: "✓" },
+                  { value: "yes", label: "yes" },
                   { value: "no", label: "—" },
                 ]}
               />
@@ -215,7 +216,7 @@ export function QuizWizard({ locale, dict }: { locale: Locale; dict: Dictionary 
                 value={mystery === null ? "" : mystery ? "yes" : "no"}
                 onChange={(value) => setMystery(value === "yes")}
                 options={[
-                  { value: "yes", label: "✓" },
+                  { value: "yes", label: "yes" },
                   { value: "no", label: "—" },
                 ]}
               />
@@ -295,7 +296,7 @@ export function QuizWizard({ locale, dict }: { locale: Locale; dict: Dictionary 
                     className={`chip !px-3 !py-2 ${moods.includes(mood.slug) ? "!border-gold !text-cream" : ""}`}
                     aria-pressed={moods.includes(mood.slug)}
                   >
-                    <span aria-hidden>{mood.emoji}</span>
+                    <MoodIcon slug={mood.slug} className="h-4 w-4 shrink-0 opacity-85" />
                     {dict.moods[mood.labelKey]}
                   </button>
                 ))}

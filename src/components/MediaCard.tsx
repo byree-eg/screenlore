@@ -1,3 +1,4 @@
+import { IconStar } from "@/components/icons";
 import Image from "next/image";
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n/config";
@@ -29,7 +30,7 @@ export function MediaCard({
         )}
         {typeof item.rating === "number" && item.rating > 0 ? (
           <span className="absolute end-2 top-2 rounded-full bg-ink/80 px-2 py-0.5 text-[11px] font-semibold text-gold">
-            ★ {item.rating.toFixed(1)}
+            <IconStar /> {item.rating.toFixed(1)}
           </span>
         ) : null}
         {typeof compatibility === "number" ? (

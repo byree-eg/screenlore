@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useEffect, useMemo } from "react";
 import { hydrate, useLocalState } from "@/lib/client/storage";
 import { MediaCard } from "@/components/MediaCard";
+import { IconCheck, IconThumbDown, IconThumbUp } from "@/components/icons";
 import type { Locale } from "@/lib/i18n/config";
 import type { MediaItem } from "@/lib/types";
 
-const LABELS = { like: "👍", dislike: "👎", seen: "✓" } as const;
+const LABEL_ICONS = { like: IconThumbUp, dislike: IconThumbDown, seen: IconCheck } as const;
 
 export function WatchlistClient({ locale, empty }: { locale: Locale; empty: string }) {
   const { state, update } = useLocalState();
@@ -45,7 +46,7 @@ export function WatchlistClient({ locale, empty }: { locale: Locale; empty: stri
                     state.feedback[item.id] === kind ? "border-gold bg-gold/10 text-cream" : "border-line text-mist hover:text-cream"
                   }`}
                 >
-                  {LABELS[kind]}
+                  <LabelIcon kind={kind} />
                 </button>
               ))}
             </div>
@@ -59,4 +60,9 @@ export function WatchlistClient({ locale, empty }: { locale: Locale; empty: stri
       </p>
     </div>
   );
+}
+
+function LabelIcon({ kind }: { kind: "like" | "dislike" | "seen" }) {
+  const Icon = LABEL_ICONS[kind];
+  return <Icon className="h-3.5 w-3.5" />;
 }
