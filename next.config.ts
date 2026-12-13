@@ -15,7 +15,7 @@ const securityHeaders = [
       "style-src 'self' 'unsafe-inline'",
       "font-src 'self' data:",
       "frame-src https://www.youtube-nocookie.com https://www.youtube.com",
-      "connect-src 'self'",
+      "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
       "base-uri 'self'",
       "form-action 'self'",
       "frame-ancestors 'self'",
