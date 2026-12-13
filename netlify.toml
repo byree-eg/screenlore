@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Public site URL, used for canonical links, OG images, sitemap and robots.
+  # No secrets here: secrets live in the Netlify UI (TMDB_API_KEY, ADMIN_PASSWORD, CRON_SECRET).
+  NEXT_PUBLIC_SITE_URL = "https://ririimovies.netlify.app"
+  DATA_PROVIDER = "tmdb"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
