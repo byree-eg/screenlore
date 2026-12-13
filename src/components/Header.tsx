@@ -15,30 +15,46 @@ export function Header({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-ink/80 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-3 px-4 py-3 sm:px-6">
-        <Link href={`/${locale}`} className="flex items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-gold to-ember text-sm font-black text-ink">
-            S
-          </span>
-          <span className="text-base font-semibold tracking-tight">{dict.site.name}</span>
-        </Link>
+    <header className="sticky top-0 z-50 border-b border-line/80 bg-ink/85 backdrop-blur-xl">
+      <div className="mx-auto max-w-7xl px-4 py-2.5 sm:px-6">
+        <div className="flex items-center gap-3">
+          <Link href={`/${locale}`} className="flex shrink-0 items-center gap-2">
+            <span className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-gold to-ember text-sm font-black text-ink">
+              S
+            </span>
+            <span className="text-base font-semibold tracking-tight">{dict.site.name}</span>
+          </Link>
 
-        <nav aria-label="Main" className="order-3 flex w-full flex-wrap items-center gap-1 text-sm text-mist sm:order-none sm:w-auto sm:flex-1">
+          <nav aria-label="Main" className="hidden flex-1 items-center gap-1 text-sm text-mist md:flex">
+            {links.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="whitespace-nowrap rounded-full px-2.5 py-1.5 hover:bg-white/5 hover:text-cream"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="ms-auto flex items-center gap-2">
+            <div className="hidden sm:block">
+              <SearchForm locale={locale} placeholder={dict.actions.searchPlaceholder} label={dict.actions.search} />
+            </div>
+            <Link href={`/${locale}/find`} className="btn-primary whitespace-nowrap !px-3 !py-2 text-xs sm:text-sm">
+              {dict.nav.find}
+            </Link>
+            <LocaleSwitch locale={locale} label={dict.actions.language} />
+          </div>
+        </div>
+
+        <nav aria-label="Main mobile" className="mt-2 flex gap-1 overflow-x-auto pb-1 text-sm text-mist md:hidden">
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className="whitespace-nowrap rounded-full px-3 py-1.5 hover:bg-white/5 hover:text-cream">
+            <Link key={link.href} href={link.href} className="whitespace-nowrap rounded-full px-2.5 py-1 hover:bg-white/5 hover:text-cream">
               {link.label}
             </Link>
           ))}
         </nav>
-
-        <div className="ms-auto flex items-center gap-2">
-          <SearchForm locale={locale} placeholder={dict.actions.searchPlaceholder} label={dict.actions.search} />
-          <Link href={`/${locale}/find`} className="btn-primary !px-4 !py-2 text-sm">
-            {dict.nav.find}
-          </Link>
-          <LocaleSwitch locale={locale} label={dict.actions.language} />
-        </div>
       </div>
     </header>
   );
