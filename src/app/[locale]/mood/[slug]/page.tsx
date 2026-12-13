@@ -6,6 +6,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { MOODS, moodBySlug, profileFromMood } from "@/lib/moods";
 import { rankItems } from "@/lib/recommend";
 import { ScoredGrid } from "@/components/ScoredGrid";
+import { Ririi } from "@/components/Ririi";
 
 export const revalidate = 3600;
 
@@ -36,7 +37,10 @@ export default async function MoodPage({ params }: { params: Promise<{ locale: s
   const entries = rankItems([...movies, ...shows], profile, { locale, limit: 18 });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <div aria-hidden className="pointer-events-none absolute end-4 top-6 hidden h-44 select-none lg:block">
+        <Ririi variant="mood" className="h-full w-auto" />
+      </div>
       <p className="text-4xl" aria-hidden>
         {mood.emoji}
       </p>

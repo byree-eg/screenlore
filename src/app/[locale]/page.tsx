@@ -10,6 +10,7 @@ import { MoodGrid } from "@/components/MoodGrid";
 import { PersonalPicks } from "@/components/PersonalPicks";
 import { ContinueExploring } from "@/components/ContinueExploring";
 import { ProviderNotice } from "@/components/ProviderNotice";
+import { Ririi } from "@/components/Ririi";
 
 export const revalidate = 1800;
 
@@ -34,7 +35,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <div className="pb-6">
-      {hero ? <Hero item={hero} locale={locale} dict={dict} /> : null}
+      <div className="relative">
+        {hero ? <Hero item={hero} locale={locale} dict={dict} /> : null}
+        <div aria-hidden className="pointer-events-none absolute bottom-6 end-6 hidden h-64 select-none xl:block">
+          <Ririi variant="hero" className="h-full w-auto" />
+        </div>
+      </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         {!status.tmdb ? <ProviderNotice dict={dict} /> : null}
