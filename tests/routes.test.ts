@@ -48,7 +48,7 @@ describe("/api/cron/sync", () => {
 describe("/api/admin/stats", () => {
   it("rejects a caller without the admin cookie", async () => {
     process.env.ADMIN_PASSWORD = "a-long-enough-password";
-    const response = await statsGet();
+    const response = await statsGet(new Request("https://example.com/api/admin/stats"));
     expect(response.status).toBe(401);
   });
 });
