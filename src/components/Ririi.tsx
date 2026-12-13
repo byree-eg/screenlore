@@ -44,8 +44,13 @@ export function Ririi({ variant, className = "" }: { variant: RiriiVariant; clas
         <g>
           <path d="M110 214l-16 20 16 12 16-12z" fill="#F5F2EA" opacity="0.9" />
           <path d="M96 300l4-64 10 8 10-8 4 64z" fill="#4E362B" />
-          <path d="M140 246c16 2 28-8 34-26 3-9 4-18 4-26l17 3c0 13-2 26-7 37-8 21-26 32-46 30z" fill="#6B4A3A" />
-          <circle cx="197" cy="198" r="11" fill="#F4D6BC" />
+          <path d="M138 250c15 4 27-4 33-23 4-12 6-24 6-34l19 4c0 13-2 26-6 37-8 24-26 35-47 33z" fill="#6B4A3A" />
+          <ellipse cx="192" cy="200" rx="13" ry="14" fill="#F4D6BC" />
+          <g stroke="#F4D6BC" strokeLinecap="round">
+            <path d="M190 190c1-8 2-14 3-19" strokeWidth="7" />
+            <path d="M198 192c3-7 6-12 9-16" strokeWidth="6.5" />
+            <path d="M205 197c4-5 8-9 11-12" strokeWidth="6" />
+          </g>
         </g>
       ) : null}
 

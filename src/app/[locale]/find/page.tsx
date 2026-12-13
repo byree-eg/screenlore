@@ -18,7 +18,7 @@ export default async function FindPage({ params }: { params: Promise<{ locale: s
 
   return (
     <div className="relative mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <div aria-hidden className="pointer-events-none absolute end-2 top-2 hidden h-52 select-none lg:block">
+      <div aria-hidden className="pointer-events-none absolute end-4 top-0 hidden h-36 select-none lg:block">
         <Ririi variant="interview" className="h-full w-auto" />
       </div>
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{dict.quiz.kicker}</p>
