@@ -11,7 +11,7 @@ export function LocaleSwitch({ locale, label }: { locale: Locale; label: string 
   const href = `/${target}${rest || ""}`;
 
   return (
-    <Link href={href} className="chip hover:border-gold hover:text-cream" hrefLang={target} lang={target}>
+    <Link href={href} className="chip shrink-0 whitespace-nowrap hover:border-gold hover:text-cream" hrefLang={target} lang={target}>
       {label}
     </Link>
   );
