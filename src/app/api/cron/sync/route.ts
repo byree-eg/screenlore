@@ -1,37 +1,20 @@
 import { NextResponse } from "next/server";
-import { catalog } from "@/lib/catalog";
-import { recordLog } from "@/lib/log";
+import { runSync } from "@/lib/sync";
 
-export const revalidate = 0;
+export const dynamic = "force-dynamic";
 
-/**
- * Warm-up endpoint for a scheduled job (Vercel Cron or any external scheduler).
- * Protected with a bearer secret; it only re-reads the catalogue through the
- * normal cached data path, so repeated runs stay cheap.
- */
-async function run(request: Request) {
-  const secret = process.env.CRON_SECRET;
-  const header = request.headers.get("authorization") ?? "";
-  if (!secret || header !== `Bearer ${secret}`) {
-    return NextResponse.json({ ok: false }, { status: 401 });
-  }
-
-  const started = Date.now();
-  const [movies, shows, top, upcoming] = await Promise.all([
-    catalog.trendingMovies(),
-    catalog.trendingShows(),
-    catalog.topRated("movie"),
-    catalog.upcoming(),
-  ]);
-  const summary = { movies: movies.length, shows: shows.length, top: top.length, upcoming: upcoming.length, ms: Date.now() - started };
-  recordLog("info", "cron", `warm-up ${JSON.stringify(summary)}`);
-  return NextResponse.json({ ok: true, ...summary }, { headers: { "cache-control": "no-store" } });
+function secretMatches(given: string | null): boolean {
+  const expected = process.env.CRON_SECRET;
+  if (!expected || !given || given.length !== expected.length) return false;
+  let diff = 0;
+  for (let i = 0; i < expected.length; i += 1) diff |= expected.charCodeAt(i) ^ given.charCodeAt(i);
+  return diff === 0;
 }
 
 export async function GET(request: Request) {
-  return run(request);
-}
-
-export async function POST(request: Request) {
-  return run(request);
+  const url = new URL(request.url);
+  const given = request.headers.get("x-cron-secret") ?? url.searchParams.get("secret");
+  if (!secretMatches(given)) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  const result = await runSync();
+  return NextResponse.json(result, { headers: { "cache-control": "no-store" } });
 }

@@ -6,6 +6,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { ADMIN_COOKIE, adminEnabled, isValidToken } from "@/lib/admin";
 import { catalogStatus } from "@/lib/catalog";
 import { accountStats, catalogStats } from "@/lib/admin-stats";
+import { recentSyncRuns } from "@/lib/sync";
 import { recentLogs } from "@/lib/log";
 import { AdminLogin } from "@/components/AdminLogin";
 
@@ -58,7 +59,7 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
   ];
 
   const logs = recentLogs(25);
-  const [accounts, catalog] = await Promise.all([accountStats(), catalogStats()]);
+  const [accounts, catalog, syncRuns] = await Promise.all([accountStats(), catalogStats(), recentSyncRuns(5)]);
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-12 sm:px-6">
@@ -128,6 +129,38 @@ export default async function AdminPage({ params }: { params: Promise<{ locale: 
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="panel p-5">
+        <h2 className="text-sm font-semibold">Sync runs (recorded in Supabase)</h2>
+        {syncRuns.length ? (
+          <table className="mt-3 w-full text-left text-xs">
+            <thead className="text-mist">
+              <tr>
+                <th className="py-1">Ran at</th>
+                <th className="py-1">Provider</th>
+                <th className="py-1">Movies</th>
+                <th className="py-1">Series</th>
+                <th className="py-1">ms</th>
+                <th className="py-1">Status</th>
+              </tr>
+            </thead>
+            <tbody className="font-mono">
+              {syncRuns.map((run, index) => (
+                <tr key={`${run.ran_at}-${index}`} className="border-t border-line/60">
+                  <td className="py-1">{run.ran_at.replace("T", " ").slice(0, 19)}</td>
+                  <td className="py-1">{run.provider}</td>
+                  <td className="py-1">{run.movies ?? "-"}</td>
+                  <td className="py-1">{run.series ?? "-"}</td>
+                  <td className="py-1">{run.latency_ms ?? "-"}</td>
+                  <td className={run.ok ? "py-1 text-emerald-400" : "py-1 text-ember"}>{run.ok ? "ok" : (run.note ?? "failed")}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <p className="mt-2 text-xs text-mist">No sync has been recorded yet. The scheduled function runs every 6 hours.</p>
+        )}
       </section>
 
       <section className="panel p-5">
